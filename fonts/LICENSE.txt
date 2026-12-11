@@ -1,0 +1,6 @@
+Fonts bundled with INTENT
+
+Newsreader (c) 2020 The Newsreader Project Authors
+Instrument Sans (c) The Instrument Sans Project Authors
+
+Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org

@@ -1,0 +1,45 @@
+import os, sys, tempfile
+CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
+from playwright.sync_api import sync_playwright
+EXT, OUT = sys.argv[1], sys.argv[2]
+ok = True
+def check(n, c):
+    global ok; ok &= bool(c); print(('PASS ' if c else 'FAIL ') + n)
+with sync_playwright() as p:
+    ctx = p.chromium.launch_persistent_context(tempfile.mkdtemp(prefix='intento-'), executable_path=CHROME, headless=True,
+        viewport={'width': 1280, 'height': 860}, args=[f'--disable-extensions-except={EXT}', f'--load-extension={EXT}', '--headless=new'])
+    sw = ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event('serviceworker', timeout=15000)
+    ext = sw.url.split('/')[2]
+    S = lambda: sw.evaluate("async () => (await chrome.storage.local.get('session')).session")
+    nt = ctx.new_page(); nt.goto(f'chrome-extension://{ext}/newtab.html'); nt.wait_for_timeout(600)
+    nt.bring_to_front(); nt.click('#gotIt')
+    nt.click('#tbHelp'); nt.wait_for_timeout(600)
+    check('help panel opens', nt.locator('#tbPanel').is_visible() and nt.get_attribute('#tbHelp', 'aria-expanded') == 'true')
+    nt.screenshot(path=f'{OUT}/tb-help.png')
+    nt.click('.use[data-use="50"]')
+    check('"Use 50 min" selects 50 and closes the panel', nt.locator('.seg.on').inner_text() == '50 min' and not nt.locator('#tbPanel').is_visible())
+    nt.click('#tbHelp'); nt.keyboard.press('Escape')
+    check('Escape closes the panel', not nt.locator('#tbPanel').is_visible())
+    nt.click('#tbHelp'); nt.click('.ask')
+    check('clicking outside closes the panel', not nt.locator('#tbPanel').is_visible())
+    nt.click('.seg[data-m="custom"]')
+    check('Custom shows a minutes box', nt.locator('#customMin').is_visible())
+    nt.fill('#intent', 'Write lab report'); nt.fill('#customMin', '2'); nt.click('#start'); nt.wait_for_timeout(300)
+    check('too-short custom time shows an error', 'between 5 and 240' in nt.locator('#err').inner_text() and S() is None)
+    nt.fill('#customMin', '40')
+    check('editing the custom value clears the error', nt.locator('#err').inner_text() == '')
+    nt.screenshot(path=f'{OUT}/tb-custom.png')
+    nt.click('#start'); nt.wait_for_timeout(500)
+    s = S()
+    check('custom 40 min saved', s and s['plannedMin'] == 40 and abs((s['endsAt'] - s['startedAt']) - 40*60000) < 2000)
+    check('new tab shows minutes left', 'of 40 min left' in nt.locator('.tally').inner_text())
+    r = sw.evaluate("() => new Promise(res => dispatch({type: 'setIntent', intent: 'x y', plannedMin: 999}, {}, res))")
+    check('backend caps custom time at 240', r['session']['plannedMin'] == 240)
+    r = sw.evaluate("() => new Promise(res => dispatch({type: 'setIntent', intent: 'x y', plannedMin: -5}, {}, res))")
+    check('backend treats negative as no time box', r['session']['plannedMin'] == 0)
+    sw.evaluate("async () => { await handlers.endSession(); }")
+    nt.reload(); nt.wait_for_timeout(500)
+    nt.click('.seg[data-m="custom"]')
+    check('last custom value is remembered', nt.input_value('#customMin') == '40')
+    ctx.close()
+print('ALL PASSED' if ok else 'SOME FAILED')
