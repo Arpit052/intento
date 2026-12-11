@@ -7,7 +7,7 @@
 
 ---
 
-**Contents:** [The problem](#the-problem) | [What it does](#what-it-does) | [Try it in two minutes](#try-it-in-two-minutes) | [Exact rules](#exact-rules) | [How it's built](#how-its-built) | [Privacy](#privacy-and-permissions) | [Limitations](#limitations-and-next-steps) | [Credits](#credits)
+**Contents:** [The problem](#the-problem) | [What it does](#what-it-does) | [Try it in two minutes](#try-it-in-two-minutes) | [Exact rules](#exact-rules) | [How it's built](#how-its-built) | [Privacy](#privacy-and-permissions)
 
 ## The problem
 
@@ -178,16 +178,3 @@ In **Settings**, a free Gemini key (from [aistudio.google.com/apikey](https://ai
 ## Privacy and permissions
 
 Everything stays in your browser. Time per website is recorded only during a focus session, as domain names and seconds. History is kept for 120 days and can be deleted in Settings. With a Gemini key, only your intent and the current page's title and address are sent, never page content. The full policy, including why each permission is needed, is in [PRIVACY.md](PRIVACY.md).
-
-## Limitations and next steps
-
-- Chrome on desktop only. Distraction on phones needs a native app.
-- The list of distracting sites is editable in Settings, but there's no per-site schedule yet.
-- The new tab page replaces Chrome's own; people who rely on Chrome's shortcut tiles lose them.
-- Next: testing with more people over several days, and using what they report to tune check-in timing and the default site list.
-
-## Credits
-
-- Design and development: Arpit ([@Arpit052](https://github.com/Arpit052)).
-- Optional AI features use Google's Gemini API.
-- Fonts: [Newsreader](https://github.com/productiontype/Newsreader) and [Instrument Sans](https://github.com/Instrument/instrument-sans), both under the SIL Open Font License (see `fonts/LICENSE.txt`).
