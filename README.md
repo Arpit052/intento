@@ -7,7 +7,7 @@
 
 ---
 
-**Contents:** [The problem](#the-problem) | [What it does](#what-it-does) | [Try it in two minutes](#try-it-in-two-minutes) | [Exact rules](#exact-rules) | [How it's built](#how-its-built) | [Privacy](#privacy-and-permissions) | [Testing](#testing) | [Limitations](#limitations-and-next-steps) | [Credits](#credits)
+**Contents:** [The problem](#the-problem) | [What it does](#what-it-does) | [Try it in two minutes](#try-it-in-two-minutes) | [Exact rules](#exact-rules) | [How it's built](#how-its-built) | [Privacy](#privacy-and-permissions) | [Limitations](#limitations-and-next-steps) | [Credits](#credits)
 
 ## The problem
 
@@ -178,15 +178,6 @@ In **Settings**, a free Gemini key (from [aistudio.google.com/apikey](https://ai
 ## Privacy and permissions
 
 Everything stays in your browser. Time per website is recorded only during a focus session, as domain names and seconds. History is kept for 120 days and can be deleted in Settings. With a Gemini key, only your intent and the current page's title and address are sent, never page content. The full policy, including why each permission is needed, is in [PRIVACY.md](PRIVACY.md).
-
-## Testing
-
-89 end-to-end checks load the extension into a real headless Chrome and click through it like a person would: the main flow, every bug fix, the time box, the on/off switch, migration from older versions and background notifications. See [tests/](tests/) to run them:
-
-```bash
-pip install playwright
-CHROME=/path/to/chrome ./tests/run_all.sh
-```
 
 ## Limitations and next steps
 
